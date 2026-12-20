@@ -1,0 +1,28 @@
+name: AssistVol release compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/compatibility.yml', 'ci/compatibility.sh']
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 31, 33, 34, 35, 36, 37]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify public APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern AssistVol.apk
+          sha256sum -c release/AssistVol.apk.sha256
+      - name: Exercise device behaviour
+        run: bash ci/compatibility.sh ${{ matrix.api }}

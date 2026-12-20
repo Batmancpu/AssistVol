@@ -2,7 +2,7 @@ name: AssistVol candidate
 on:
   push:
     branches: [main]
-    paths-ignore: ['release/**', '.github/workflows/publish.yml', '**.md', 'ci/recovery.sh', 'ci/start-emulator.sh']
+    paths-ignore: ['release/**', '.github/workflows/publish.yml', '**.md', 'ci/recovery.sh', 'ci/start-emulator.sh', '.github/workflows/compatibility.yml', 'ci/compatibility.sh']
   workflow_dispatch:
 permissions:
   contents: read
