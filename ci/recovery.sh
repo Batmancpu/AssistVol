@@ -9,6 +9,8 @@ diagnose() {
 }
 trap diagnose ERR
 set -x
+adb shell input keyevent 82
+sleep 3
 adb root
 adb wait-for-device
 adb install -r AssistVol.apk
