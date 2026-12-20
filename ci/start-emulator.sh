@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 api=${1:-35}
 image="system-images;android-$api;google_apis;x86_64"
 sudo chmod 666 /dev/kvm

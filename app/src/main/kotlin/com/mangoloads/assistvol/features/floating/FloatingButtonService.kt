@@ -159,6 +159,8 @@ class FloatingButtonService : Service() {
         params = layoutParams
 
         val imageView = ImageView(this).apply {
+            contentDescription = getString(R.string.quick_tile_label)
+            setOnClickListener { showNativeVolumePanel() }
             setImageResource(iconResId)
             setColorFilter(tintColor)
             alpha = opacity
@@ -205,7 +207,7 @@ class FloatingButtonService : Service() {
 
             if (isFixedPosition) {
                 if (event.action == MotionEvent.ACTION_UP) {
-                    showNativeVolumePanel()
+                    view.performClick()
                     view.performHapticFeedback(
                         android.view.HapticFeedbackConstants.VIRTUAL_KEY
                     )
@@ -273,7 +275,7 @@ class FloatingButtonService : Service() {
                         abs(deltaX) <= touchSlop &&
                         abs(deltaY) <= touchSlop
                     ) {
-                        showNativeVolumePanel()
+                        view.performClick()
                         view.performHapticFeedback(
                             android.view.HapticFeedbackConstants.VIRTUAL_KEY
                         )

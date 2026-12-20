@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">AssistVol</string>
     <string name="feature_quick_tile_title">त्वरित सेटिंग टाइल</string>
-    <string name="feature_quick_tile_description">त्वरित सेटिंग में यह टाइल जोड़ें। फिर Android के वॉल्यूम कंट्रोल खोलने के लिए इसे कभी भी टैप करें।</string>
+    <string name="feature_quick_tile_description">फ़्लोटिंग बटन वापस लाएँ या सीधे वॉल्यूम पैनल खोलें।</string>
     <string name="feature_edge_title">किनारे से स्वाइप</string>
     <string name="feature_edge_description">चुने गए किनारे से अंदर की ओर स्वाइप करके Android के वॉल्यूम कंट्रोल खोलें।</string>
     <string name="feature_floating_title">फ़्लोटिंग बटन</string>
@@ -22,7 +21,6 @@
     <string name="permission_screen_subtitle">इस सुविधा को कॉन्फ़िगर करना जारी रखने के लिए आवश्यक अनुमतियाँ दें।</string>
     <string name="permission_overlay_title">अन्य ऐप्स के ऊपर दिखाने की अनुमति</string>
     <string name="permission_overlay_explanation">अन्य ऐप्स के ऊपर एज-स्वाइप ओवरले चलाने के लिए यह अनुमति आवश्यक है।</string>
-    <string name="home_title" translatable="false">ध्वनि नियंत्रण</string>
     <string name="home_subtitle">नीचे कोई सुविधा चुनें। प्रत्येक सुविधा को स्वतंत्र रूप से कॉन्फ़िगर किया जा सकता है।</string>
     <string name="permission_grant_button">अनुमति दें</string>
     <string name="permission_open_settings_button">सेटिंग्स खोलें</string>
@@ -69,7 +67,7 @@
     <string name="dialog_language_title">भाषा चुनें</string>
     <string name="menu_language">भाषा बदलें</string>
     <string name="menu_about">परिचय</string>
-    <string name="menu_system_default" translatable="false">सिस्टम डिफ़ॉल्ट</string>
+    <string name="menu_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="feature_assist_title">सहायक ऐप</string>
     <string name="feature_assist_description">सहायक को सक्रिय करने पर वॉल्यूम पैनल खोलने के लिए इस ऐप को अपने डिजिटल सहायक के रूप में सेट करें।</string>
     <string name="assist_action_label">सहायक क्रिया</string>

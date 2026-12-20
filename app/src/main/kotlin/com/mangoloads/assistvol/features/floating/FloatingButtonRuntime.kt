@@ -44,8 +44,9 @@ object FloatingButtonRuntime {
             Toast.makeText(context, R.string.blocked, Toast.LENGTH_LONG).show()
             return
         }
-        AppPreferences.setFloatingEnabled(context, true)
-        if (state != State.STARTING) sync(context)
+        if (!AppPreferences.isFloatingEnabled(context)) AppPreferences.setFloatingEnabled(context, true)
+        if (state == State.ATTACHED || state == State.STARTING) return
+        sync(context)
         if (state == State.FAILED) Toast.makeText(context, R.string.retry, Toast.LENGTH_SHORT).show()
     }
 
