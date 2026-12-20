@@ -22,8 +22,28 @@ adb shell cmd statusbar add-tile "$tile"
 sleep 2
 adb shell settings get secure sysui_qs_tiles
 adb shell settings get secure sysui_qs_tiles | grep -q assistvol
-adb logcat -c
-tap() { adb shell cmd statusbar click-tile "$tile"; }
+adb logcat -b all -c
+# SystemUI drops synthetic click-tile requests to an unbound, non-listening tile.
+# Reproduce opening the shade before a user tap. Never retry the click.
+open_shade() {
+  adb shell cmd statusbar expand-settings
+  sleep 1
+  for i in {1..15}; do
+    if adb shell 'uiautomator dump /data/local/tmp/qs.xml >/dev/null && cat /data/local/tmp/qs.xml' | grep -E 'AssistVol|Tap to restore|Allow display over other apps|Button visible' >/dev/null; then
+      return 0
+    fi
+    sleep .3
+  done
+  adb shell cat /data/local/tmp/qs.xml
+  return 1
+}
+tap() {
+  adb shell cmd statusbar click-tile "$tile"
+}
+close_shade() {
+  adb shell cmd statusbar collapse
+  sleep .6
+}
 overlays() {
   adb shell dumpsys window windows | awk '/Window #[0-9]+ Window\{/ {ours=0} /package=com\.mangoloads\.assistvol appop=SYSTEM_ALERT_WINDOW/ {ours=1} ours && /ty=APPLICATION_OVERLAY/ {count++; ours=0} END {print count+0}'
 }
@@ -31,6 +51,7 @@ foreground() {
   adb shell dumpsys activity activities | grep -E '(topResumedActivity|mResumedActivity).*com.android.settings' >/dev/null
 }
 check() {
+  open_shade
   local start=$(date +%s%3N)
   tap
   for i in {1..40}; do
@@ -39,16 +60,21 @@ check() {
   done
   echo "Overlay check after $(( $(date +%s%3N) - start )) ms including ADB overhead"
   [[ $(overlays) == 1 ]]
+  close_shade
   foreground
 }
 foreground
+open_shade
 tap
+close_shade
 sleep 1
 [[ $(overlays) == 0 ]]
 foreground
 adb shell appops set "$pkg" SYSTEM_ALERT_WINDOW allow
 check
+open_shade
 adb shell "for i in \$(seq 1 100); do cmd statusbar click-tile $tile; done"
+close_shade
 sleep 2
 [[ $(overlays) == 1 ]]
 foreground
@@ -67,7 +93,9 @@ sleep .3
 check
 adb shell appops set "$pkg" SYSTEM_ALERT_WINDOW deny
 sleep 2
+open_shade
 tap
+close_shade
 sleep 1
 [[ $(overlays) == 0 ]]
 adb shell appops set "$pkg" SYSTEM_ALERT_WINDOW allow
