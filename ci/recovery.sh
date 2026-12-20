@@ -40,6 +40,14 @@ open_shade() {
     if adb shell 'uiautomator dump /data/local/tmp/qs.xml >/dev/null && cat /data/local/tmp/qs.xml' | grep -E 'AssistVol|Tap to restore|Allow display over other apps|Button visible' >/dev/null; then
       return 0
     fi
+    # Some images asynchronously repopulate default tiles and jump to the last page.
+    if adb shell cat /data/local/tmp/qs.xml | grep -E 'Page [2-9] of' >/dev/null; then
+      size=$(adb shell wm size | tail -1 | tr -d '\r' | awk '{print $NF}')
+      width=${size%x*}
+      height=${size#*x}
+      adb shell input swipe "$((width / 5))" "$((height / 3))" "$((width * 4 / 5))" "$((height / 3))" 300
+      sleep .5
+    fi
     sleep .3
   done
   adb shell cat /data/local/tmp/qs.xml
