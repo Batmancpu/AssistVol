@@ -4,6 +4,7 @@ pkg=com.mangoloads.assistvol
 tile=$pkg/.features.quicktile.RestoreTileService
 diagnose() {
   adb shell dumpsys activity services "$pkg" | head -100 || :
+  adb shell dumpsys window windows | grep -A25 'package=com.mangoloads.assistvol appop=SYSTEM_ALERT_WINDOW' || :
   adb shell dumpsys window windows | grep -E 'mCurrentFocus|AssistVol|assistvol|APPLICATION_OVERLAY' || :
   adb logcat -d | grep -E 'AndroidRuntime|assistvol|FATAL EXCEPTION' | tail -90 || :
 }
@@ -24,7 +25,7 @@ adb shell settings get secure sysui_qs_tiles | grep -q assistvol
 adb logcat -c
 tap() { adb shell cmd statusbar click-tile "$tile"; }
 overlays() {
-  adb shell dumpsys window windows | awk '/Window #[0-9]+ Window\{/ {ours=/com.mangoloads.assistvol/} ours && /ty=APPLICATION_OVERLAY/ {count++} END {print count+0}'
+  adb shell dumpsys window windows | awk '/Window #[0-9]+ Window\{/ {ours=0} /package=com\.mangoloads\.assistvol appop=SYSTEM_ALERT_WINDOW/ {ours=1} ours && /ty=APPLICATION_OVERLAY/ {count++; ours=0} END {print count+0}'
 }
 foreground() {
   adb shell dumpsys activity activities | grep -E '(topResumedActivity|mResumedActivity).*com.android.settings' >/dev/null
