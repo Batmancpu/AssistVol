@@ -1,69 +1,9 @@
-# $\textcolor{#0078D4}{\textsf{User Guide}}$
+# AssistVol setup
 
-This guide provides comprehensive instructions for setting up and maximizing your experience with **DhwaniControl**.
+1. Open Floating Button and grant overlay access. Enable the button and choose the icon, opacity, colour and position lock.
+2. Tap the button for Android volume controls. Long-press and drag an unlocked button to reposition it.
+3. [Install the recovery tile](quick-settings-tile.md) so you can bring the button back without leaving your current app.
+4. Optional controls include [edge swipes](edge-swipe.md) and the [digital assistant shortcut](assist-app.md). Assigning the assistant role replaces your current default assistant.
+5. Change the language or boot restoration preference from the overflow menu.
 
----
-
-## $\textcolor{#28A745}{\textsf{🛠 Prerequisites}}$
-
-To ensure compatibility and optimal performance, please verify:
-
-- **Android Version:** Android 10 (API 29) or newer.
-- **System Permissions:**
-    - `Overlay Permission`: Required for Edge Swipe and Floating Button.
-
----
-
-## $\textcolor{#D9730D}{\textsf{🔋 Battery Optimization}}$
-
-> not required
-
-For DhwaniControl to remain responsive, you must exclude it from system battery restrictions:
-
-1.  Navigate to **Settings** > **Apps** > **DhwaniControl**.
-2.  Tap on **Battery** or **Battery usage**.
-3.  Select **$\textcolor{#D9730D}{\textsf{Unrestricted}}$**.
-
-*This ensures the background services powering the on-screen triggers are not terminated by the OS.*
-
----
-
-## $\textcolor{#6F42C1}{\textsf{🏁 Getting Started}}$
-
-1.  **Installation:** Download the APK from [GitHub Releases](https://github.com/RajnishKMehta/DhwaniControl/releases/latest/download/DhwaniControl.apk) or install via [F-Droid](https://f-droid.org/packages/io.github.rajnishkmehta.dhwanicontrol).
-2. Read ***[![Feature Breakdown](https://img.shields.io/badge/Feature_Breakdown-D9730D?style=plastic&logo=elementor&logoColor=white&cacheSeconds=31536000)](features.md)*** to know about Features and how to use that.
-
-- ***[Feature Breakdown](features.md)***
-
----
-
-## $\textcolor{#008080}{\textsf{💡 Daily Usage}}$
-
-- **Quick Access:** Tap the **Volume Panel** tile in your Quick Settings.
-- **Gestures:** If Edge Swipe is active, swipe inward from your selected screen edge.
-- **Overlay:** Tap the floating button icon to trigger the panel.
-- **Repositioning:** Long-press and drag the Floating Button to any location.
-
----
-
-## $\textcolor{#D00000}{\textsf{🔍 Troubleshooting}}$
-
-- **Configuration required:** Some features need a one-time setup. Check the feature's **Config** menu.
-- **Edge Swipe unresponsive:**
-    - Ensure you are using **3-Button Navigation**.
-- **Floating Button missing:**
-    - Check if **Overlay** permission is still active.
-    - Ensure battery usage is set to **Unrestricted**.
-
----
-
-## 📚 Related Documentation
-
-<div align="center">
-
-[![Floating Button](https://img.shields.io/badge/Floating_Button_Guide-6F42C1?style=for-the-badge&cacheSeconds=31536000)](floating-button.md)
-[![Edge Swipe](https://img.shields.io/badge/Edge_Swipe_Guide-008080?style=for-the-badge&cacheSeconds=31536000)](edge-swipe.md)
-[![Quick Settings](https://img.shields.io/badge/Quick_Settings_Guide-28A745?style=for-the-badge&cacheSeconds=31536000)](quick-settings-tile.md)
-[![Privacy Policy](https://img.shields.io/badge/Privacy_Policy-D00000?style=for-the-badge&cacheSeconds=31536000)](privacy-policy.md)
-
-</div>
+For ColorOS, check the app battery settings if the service repeatedly stops. Allow background activity only if necessary. There is no need for root, a watchdog, or Accessibility Service access.

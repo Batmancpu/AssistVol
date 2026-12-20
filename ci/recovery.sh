@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 pkg=com.mangoloads.assistvol
 tile=$pkg/.features.quicktile.RestoreTileService
 diagnose() {
@@ -8,13 +8,16 @@ diagnose() {
   adb logcat -d | grep -E 'AndroidRuntime|assistvol|FATAL EXCEPTION' | tail -90 || :
 }
 trap diagnose ERR
+set -x
 adb root
 adb wait-for-device
 adb install -r AssistVol.apk
 adb shell am start -W -n "$pkg/.home.HomeActivity"
 adb shell am start -W -a android.settings.SETTINGS
+sleep 1
 adb shell cmd statusbar add-tile "$tile"
 sleep 2
+adb shell settings get secure sysui_qs_tiles
 adb shell settings get secure sysui_qs_tiles | grep -q assistvol
 adb logcat -c
 tap() { adb shell cmd statusbar click-tile "$tile"; }
@@ -31,7 +34,7 @@ check() {
     if [[ $(overlays) == 1 ]]; then break; fi
     sleep .15
   done
-  echo "Observed one overlay after $(( $(date +%s%3N) - start )) ms including ADB overhead"
+  echo "Overlay check after $(( $(date +%s%3N) - start )) ms including ADB overhead"
   [[ $(overlays) == 1 ]]
   foreground
 }
@@ -51,7 +54,7 @@ sleep 2
 [[ $(overlays) == 1 ]]
 adb shell wm size reset
 sleep 2
-adb shell am stop-app "$pkg"
+adb shell cmd activity stop-app "$pkg"
 sleep 1
 [[ $(overlays) == 0 ]]
 check

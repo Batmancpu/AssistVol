@@ -1,0 +1,81 @@
+name: Verify and publish AssistVol
+on:
+  push:
+    branches: [main]
+    paths: ['release/**', '.github/workflows/publish.yml', 'ci/recovery.sh', 'ci/start-emulator.sh']
+  workflow_dispatch:
+concurrency: publish-assistvol
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Bind signature to successful main candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          run=$(cat release/run)
+          [[ "$run" =~ ^[0-9]+$ ]]
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/$run >run.json
+          jq -e '.head_branch=="main" and .path==".github/workflows/release-build.yml" and .conclusion=="success"' run.json
+          sha=$(jq -r .head_sha run.json)
+          git merge-base --is-ancestor "$sha" HEAD
+          git diff --exit-code "$sha" HEAD -- app gradle gradlew build.gradle.kts settings.gradle.kts gradle.properties
+          gh run download "$run" -n candidate
+          git apply --include=unsigned.apk release/signature.patch
+          mv unsigned.apk AssistVol.apk
+          sha256sum -c release/AssistVol.apk.sha256
+          cp release/AssistVol.apk.sha256 .
+          python3 ci/audit.py AssistVol.apk dependencies.txt
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --verbose --print-certs AssistVol.apk | tee cert.txt
+          grep -Fx 'Number of signers: 1' cert.txt
+          grep -E '^(Signer #1|V3[.]0 Signer:) certificate SHA-256 digest: 547ede2ae3b159a9a3e51bb0c8e24127c0eb4e3dbcaa92012e084b6f555faeb1$' cert.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: signed
+          path: |
+            AssistVol.apk
+            AssistVol.apk.sha256
+      - name: Exercise real tile and overlay on API 35
+        run: bash ci/start-emulator.sh 35
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: signed
+      - name: Publish stable APK and validate remote download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sha256sum -c AssistVol.apk.sha256
+          version=$(apkanalyzer manifest version-name AssistVol.apk)
+          code=$(apkanalyzer manifest version-code AssistVol.apk)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ $(gh api repos/$GH_REPO/commits/main --jq .sha) == "$GITHUB_SHA" ]]
+          if [[ $(gh api repos/$GH_REPO/releases --jq 'map(select(.draft==false and .prerelease==false)) | length') -gt 0 ]]; then
+            gh release download --pattern AssistVol.apk -D prior
+            (( code > $(apkanalyzer manifest version-code prior/AssistVol.apk) ))
+          fi
+          tag=v$version
+          gh release create "$tag" AssistVol.apk AssistVol.apk.sha256 --target "$GITHUB_SHA" --latest --title "AssistVol $version" --notes "Offline Android volume controls. Grant display over other apps once. Add the AssistVol Quick Settings tile for one-tap recovery or Volume Panel for direct volume controls. Dedicated temporary signing certificate. Package com.mangoloads.assistvol."
+          gh release download "$tag" --pattern AssistVol.apk -D remote
+          cmp AssistVol.apk remote/AssistVol.apk
+          gh api repos/$GH_REPO/releases/latest | jq -e --arg t "$tag" '.tag_name==$t and .prerelease==false and .draft==false'

@@ -1,6 +1,6 @@
 # $\textcolor{#0078D4}{\textsf{Features Overview}}$
 
-DhwaniControl offers multiple non-intrusive ways to access your device's volume controls, tailored for efficiency and ease of use.
+AssistVol offers multiple non-intrusive ways to access your device's volume controls, tailored for efficiency and ease of use.
 
 ---
 
@@ -40,7 +40,7 @@ DhwaniControl offers multiple non-intrusive ways to access your device's volume 
 ## $\textcolor{#E83E8C}{\textsf{3) Assist App 🤖}}$
 
 **Overview:**
-- Sets DhwaniControl as your device's default Digital Assistant.
+- Sets AssistVol as your device's default Digital Assistant.
 - Trigger the volume panel via system assistant shortcuts (e.g., long-press home button, power button, or gestures).
 - Zero background service or battery usage.
 
@@ -70,7 +70,7 @@ DhwaniControl offers multiple non-intrusive ways to access your device's volume 
 
 ## $\textcolor{#D9730D}{\textsf{🛠 Management System}}$
 
-DhwaniControl includes built-in safeguards for a seamless experience:
+AssistVol includes built-in safeguards for a seamless experience:
 
 - **Permission Guard:** Automatically prompts for missing permissions.
 - **Auto-Shutdown:** Features turn off gracefully if permissions are revoked.
@@ -82,9 +82,5 @@ DhwaniControl includes built-in safeguards for a seamless experience:
 
 ### Detailed Guides
 
-[![Quick Settings](https://img.shields.io/badge/Quick_Settings-28A745?style=for-the-badge&cacheSeconds=31536000)](quick-settings-tile.md)
-[![Floating Button](https://img.shields.io/badge/Floating_Button-6F42C1?style=for-the-badge&cacheSeconds=31536000)](floating-button.md)
-[![Assist App](https://img.shields.io/badge/Assist_App-E83E8C?style=for-the-badge&cacheSeconds=31536000)](assist-app.md)
-[![Edge Swipe](https://img.shields.io/badge/Edge_Swipe-008080?style=for-the-badge&cacheSeconds=31536000)](edge-swipe.md)
 
 </div>

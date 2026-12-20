@@ -1,47 +1,10 @@
-# $\textcolor{#28A745}{\textsf{Quick Settings Tile Guide}}$
+# Two Quick Settings tiles
 
-This walkthrough will help you set up the **Volume Panel** tile. Access this guide via:
-`Home -> Quick Settings Tile -> Config`
+Open AssistVol once and grant **Display over other apps** for the floating button. Choose **Add tiles** on the Quick Settings card. On Android 10 through 12, edit the system shade and drag the tile into your active group. Manual editing also works if the system declines another installation prompt.
 
----
+- **AssistVol** restores the button. It starts the foreground service directly from the tile and retains the saved position, colour, opacity and icon. Repeated taps leave the button enabled.
+- **Volume Panel** asks Android to display its volume controls. It works independently of the overlay.
 
-## $\textcolor{#0078D4}{\textsf{Step 1: Open Quick Settings}}$
+To stop the button deliberately, use the Floating Button switch in the dashboard. In the overflow menu, uncheck boot restoration to prevent automatic startup after a restart.
 
-1.  Swipe down once from the top of the screen.
-2.  Swipe down again to fully expand the Quick Settings panel.
-
-![Step 1](https://raw.githubusercontent.com/RajnishKMehta/images/7d3306bbda00f0f5a7650b5810cdae34cd508393/DhwaniControl/quick-tile-step-1.webp)
-
----
-
-## $\textcolor{#0078D4}{\textsf{Step 2: Enter Edit Mode}}$
-
-1.  Tap the **Edit** control (usually a pencil icon or "Edit tiles").
-2.  Locate the **Volume Panel** tile under the *DhwaniControl* section.
-
-![Step 2](https://raw.githubusercontent.com/RajnishKMehta/images/7d3306bbda00f0f5a7650b5810cdae34cd508393/DhwaniControl/quick-tile-step-2.webp)
-
----
-
-## $\textcolor{#0078D4}{\textsf{Step 3: Add the Tile}}$
-
-1.  Drag the **Volume Panel** tile into your active tiles area.
-2.  Place it in a convenient location for easy reach.
-
-![Step 3](https://raw.githubusercontent.com/RajnishKMehta/images/7d3306bbda00f0f5a7650b5810cdae34cd508393/DhwaniControl/quick-tile-step-3.webp)
-
----
-
-## $\textcolor{#0078D4}{\textsf{Step 4: Save and Test}}$
-
-1.  Save your layout and exit edit mode.
-2.  Tap the **Volume Panel** tile to confirm the native volume controls appear.
-
-![Step 4](https://raw.githubusercontent.com/RajnishKMehta/images/7d3306bbda00f0f5a7650b5810cdae34cd508393/DhwaniControl/quick-tile-step-4.webp)
-
----
-
-## $\textcolor{#D00000}{\textsf{🔍 Troubleshooting}}$
-
-- **Tile missing:** Try restarting your device or ensuring you've opened the app at least once.
-- **Tile unresponsive:** Ensure the app is not in "deep sleep". Check [Battery Optimization](user-guide.md#battery-optimization).
+If a secure screen suppresses overlays, return to a normal application. If permission was revoked, grant it again. A force stop, a disabled package or manufacturer background restrictions can prevent Android from delivering a tile click.

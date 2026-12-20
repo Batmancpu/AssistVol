@@ -1,6 +1,6 @@
 # $\textcolor{#24292E}{\textsf{Adding a New Feature}}$
 
-This document outlines the architectural requirements and steps for integrating a new feature into **DhwaniControl**.
+This document outlines the architectural requirements and steps for integrating a new feature into **AssistVol**.
 
 ---
 
