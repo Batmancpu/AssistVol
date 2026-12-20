@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/compatibility.yml', 'ci/compatibility.sh']
+    paths: ['.github/workflows/compatibility.yml', 'ci/recovery.sh', 'ci/start-emulator.sh']
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [29, 31, 33, 34, 35, 36, 37]
+        api: [29, 31, 33, 34, 35, 36, "37.2"]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,4 +25,4 @@ jobs:
           gh release download --pattern AssistVol.apk
           sha256sum -c release/AssistVol.apk.sha256
       - name: Exercise device behaviour
-        run: bash ci/compatibility.sh ${{ matrix.api }}
+        run: bash ci/start-emulator.sh ${{ matrix.api }}

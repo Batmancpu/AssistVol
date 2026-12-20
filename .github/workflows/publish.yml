@@ -2,7 +2,7 @@ name: Verify and publish AssistVol
 on:
   push:
     branches: [main]
-    paths: ['release/**', '.github/workflows/publish.yml', 'ci/recovery.sh', 'ci/start-emulator.sh']
+    paths: ['release/**']
   workflow_dispatch:
 concurrency: publish-assistvol
 permissions:

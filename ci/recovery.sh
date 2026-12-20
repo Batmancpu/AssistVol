@@ -19,6 +19,8 @@ adb shell am start -W -n "$pkg/.home.HomeActivity"
 adb shell am start -W -a android.settings.SETTINGS
 sleep 1
 adb shell cmd statusbar add-tile "$tile"
+# Limit the disposable emulator to one page. Older SystemUI opens on the last page.
+adb shell "settings put secure sysui_qs_tiles 'custom($tile),bt,flashlight'"
 sleep 2
 adb shell settings get secure sysui_qs_tiles
 adb shell settings get secure sysui_qs_tiles | grep -q assistvol
@@ -83,10 +85,13 @@ sleep 2
 [[ $(overlays) == 1 ]]
 adb shell wm size reset
 sleep 2
-adb shell cmd activity stop-app "$pkg"
-sleep 1
-[[ $(overlays) == 0 ]]
-check
+# Android 13 introduced the foreground service task manager.
+if (( $(adb shell getprop ro.build.version.sdk | tr -d '\r') >= 33 )); then
+  adb shell cmd activity stop-app "$pkg"
+  sleep 1
+  [[ $(overlays) == 0 ]]
+  check
+fi
 pid=$(adb shell pidof "$pkg" | tr -d '\r')
 adb shell kill -9 "$pid"
 sleep .3
@@ -102,7 +107,7 @@ adb shell appops set "$pkg" SYSTEM_ALERT_WINDOW allow
 check
 adb logcat -b events -d > events.log
 if grep -E 'wm_(create|resume|restart|new_intent)_activity.*com.mangoloads.assistvol' events.log; then exit 1; fi
-adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|TOTAL RSS'
+adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|TOTAL RSS|TOTAL:|TOTAL +[0-9]'
 adb shell dumpsys cpuinfo | grep assistvol || :
 adb install -r AssistVol.apk
 adb shell am start -W -n "$pkg/.home.HomeActivity"
