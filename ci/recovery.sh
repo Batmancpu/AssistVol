@@ -31,6 +31,12 @@ open_shade() {
   adb shell cmd statusbar expand-settings
   sleep 1
   for i in {1..15}; do
+    # Android 17 may ignore expansion while a collapse animation finishes.
+    # Reopen only the shade, never send a second recovery tap.
+    if (( i % 3 == 0 )); then
+      adb shell cmd statusbar expand-settings
+      sleep 1
+    fi
     if adb shell 'uiautomator dump /data/local/tmp/qs.xml >/dev/null && cat /data/local/tmp/qs.xml' | grep -E 'AssistVol|Tap to restore|Allow display over other apps|Button visible' >/dev/null; then
       return 0
     fi
@@ -44,7 +50,7 @@ tap() {
 }
 close_shade() {
   adb shell cmd statusbar collapse
-  sleep .6
+  sleep 1.5
 }
 overlays() {
   adb shell dumpsys window windows | awk '/Window #[0-9]+ Window\{/ {ours=0} /package=com\.mangoloads\.assistvol appop=SYSTEM_ALERT_WINDOW/ {ours=1} ours && /ty=APPLICATION_OVERLAY/ {count++; ours=0} END {print count+0}'
