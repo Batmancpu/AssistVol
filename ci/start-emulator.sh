@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+api=${1:-35}
+image="system-images;android-$api;google_apis;x86_64"
+sudo chmod 666 /dev/kvm
+sdkmanager "emulator" "platform-tools" "$image" >/dev/null
+echo no | avdmanager create avd --force --name av --package "$image"
+"$ANDROID_HOME/emulator/emulator" @av -no-window -no-boot-anim -no-audio -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
+timeout 240 adb wait-for-device || { tail -60 emulator.log; exit 1; }
+for i in {1..150}; do
+    if [[ $(adb shell getprop sys.boot_completed | tr -d '\r') == 1 ]]; then
+        adb shell input keyevent 82
+        bash ci/recovery.sh
+        exit 0
+    fi
+    sleep 2
+done
+tail -60 emulator.log
+exit 1

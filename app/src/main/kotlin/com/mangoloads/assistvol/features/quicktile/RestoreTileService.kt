@@ -9,11 +9,11 @@ import com.mangoloads.assistvol.features.floating.FloatingButtonRuntime.State
 /** Passive tile. SystemUI binds on shade expansion, including after process death. */
 class RestoreTileService : TileService() {
     private val refresh: () -> Unit = {
-        val state = FloatingButtonRuntime.status(this)
+        val health = FloatingButtonRuntime.status(this)
         qsTile?.apply {
             label = getString(R.string.app_name)
-            this.state = if (state == State.ATTACHED) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-            subtitle = getString(state.text)
+            this.state = if (health == State.ATTACHED) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+            subtitle = getString(health.text)
             contentDescription = "$label, $subtitle"
             updateTile()
         }

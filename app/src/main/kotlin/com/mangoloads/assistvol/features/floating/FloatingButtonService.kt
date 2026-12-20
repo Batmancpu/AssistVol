@@ -133,6 +133,7 @@ class FloatingButtonService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            title = packageName + ".FloatingButton"
 
             val bounds = getScreenBounds()
             val screenWidth = bounds.first

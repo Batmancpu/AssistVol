@@ -21,7 +21,7 @@ jobs:
           cache: gradle
       - name: Build unsigned release for offline signing
         run: |
-          ./gradlew --no-daemon :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
+          ./gradlew --no-daemon :app:assembleRelease :app:check :app:lintRelease
           ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > dependencies.txt
           cp app/build/outputs/apk/release/AssistVol.apk unsigned.apk
           python3 ci/audit.py unsigned.apk dependencies.txt
