@@ -2,18 +2,18 @@
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod, Exceptions
 -dontpreverify
 
-# --- DhwaniControl Specific Rules ---
+# --- AssistVol Specific Rules ---
 # Keep all activity, service and receiver classes to ensure entry points are not stripped
--keep class io.github.rajnishkmehta.dhwanicontrol.** extends android.app.Activity { *; }
--keep class io.github.rajnishkmehta.dhwanicontrol.** extends android.app.Service { *; }
--keep class io.github.rajnishkmehta.dhwanicontrol.** extends android.content.BroadcastReceiver { *; }
+-keep class com.mangoloads.assistvol.** extends android.app.Activity { *; }
+-keep class com.mangoloads.assistvol.** extends android.app.Service { *; }
+-keep class com.mangoloads.assistvol.** extends android.content.BroadcastReceiver { *; }
 
 # Keep ViewBinding classes
--keep class io.github.rajnishkmehta.dhwanicontrol.databinding.** { *; }
+-keep class com.mangoloads.assistvol.databinding.** { *; }
 
 # Keep Feature and UI models
--keep class io.github.rajnishkmehta.dhwanicontrol.core.feature.** { *; }
--keep class io.github.rajnishkmehta.dhwanicontrol.home.FeatureCardUiModel { *; }
+-keep class com.mangoloads.assistvol.core.feature.** { *; }
+-keep class com.mangoloads.assistvol.home.FeatureCardUiModel { *; }
 
 # --- Kotlin Specifics ---
 -keep class kotlin.Metadata { *; }

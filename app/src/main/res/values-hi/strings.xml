@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">DhwaniControl</string>
+    <string name="app_name" translatable="false">AssistVol</string>
     <string name="feature_quick_tile_title">त्वरित सेटिंग टाइल</string>
     <string name="feature_quick_tile_description">त्वरित सेटिंग में यह टाइल जोड़ें। फिर Android के वॉल्यूम कंट्रोल खोलने के लिए इसे कभी भी टैप करें।</string>
     <string name="feature_edge_title">किनारे से स्वाइप</string>
@@ -43,27 +43,6 @@
     <string name="edge_side_right">दायाँ किनारा</string>
     <string name="quick_tile_label">ध्वनि-स्तर पैनल</string>
     <string name="app_info_title">ऐप परिचय</string>
-    <string name="app_info_subtitle">ऐप और डेवलपर के बारे में जानें</string>
-    <string name="app_info_about_app_title">DhwaniControl के बारे में</string>
-    <string name="app_info_what_does_it_do">DhwaniControl कई सुविधाओं के माध्यम से Android के मूल ध्वनि-स्तर पैनल तक आसान पहुँच प्रदान करता है, जिससे आप अपने डिवाइस के भौतिक वॉल्यूम बटन पर निर्भर हुए बिना उसका ध्वनि स्तर नियंत्रित कर सकते हैं।</string>
-    <string name="app_info_about_app_body">मेरे फ़ोन के वॉल्यूम बटन खराब हैं। हर बार आवाज़ का स्तर बदलने के लिए सेटिंग्स में जाना काफी परेशानी भरा है। मैंने यह ऐप अपनी ज़रूरत के लिए बनाया और इसे ओपन सोर्स किया, ताकि ऐसी ही समस्या का सामना करने वाला कोई भी व्यक्ति इसकी विभिन्न सुविधाओं के ज़रिए आसानी से इसका उपयोग कर सके।</string>
-    <string name="app_info_about_dev_title">डेवलपर के बारे में</string>
-    <string name="app_info_name">रजनीश कुमार</string>
-    <string name="app_info_username" translatable="false">\@RajnishKMehta</string>
-    <string name="app_info_avatar_description">डेवलपर की प्रोफ़ाइल तस्वीर</string>
-    <string name="app_info_open_link_failed">इस लिंक को खोलने के लिए कोई ऐप नहीं है।</string>
-    <string name="app_info_x_button" translatable="false">Twitter / X</string>
-    <string name="app_info_github_button">GitHub प्रोफ़ाइल</string>
-    <string name="app_info_github_repo_button">GitHub रिपॉज़िटरी</string>
-    <string name="app_info_gitlab_repo_button">GitLab रिपॉज़िटरी</string>
-    <string name="app_info_linkedin_button" translatable="false">LinkedIn</string>
-    <string name="app_info_instagram_button" translatable="false">Instagram</string>
-    <string name="app_info_link_x" translatable="false">https://x.com/RajnishKMehta</string>
-    <string name="app_info_link_github" translatable="false">https://github.com/RajnishKMehta</string>
-    <string name="app_info_link_github_repo" translatable="false">https://github.com/RajnishKMehta/DhwaniControl</string>
-    <string name="app_info_link_gitlab_repo" translatable="false">https://gitlab.com/RajnishKMehta/DhwaniControl</string>
-    <string name="app_info_link_linkedin" translatable="false">https://www.linkedin.com/in/RajnishKMehta</string>
-    <string name="app_info_link_instagram" translatable="false">https://www.instagram.com/rajnishkmehta</string>
     <string name="floating_config_title">फ़्लोटिंग बटन की सेटिंग्स</string>
     <string name="floating_config_subtitle">अपने फ़्लोटिंग वॉल्यूम बटन के आइकन और रंग को अपनी पसंद के अनुसार बदलें।</string>
     <string name="floating_config_choose_icon">आइकन चुनें</string>
@@ -81,27 +60,16 @@
     <string name="floating_config_separate_positions">ऊर्ध्वाधर और क्षैतिज के लिए अलग-अलग स्थितियाँ</string>
     <string name="floating_config_separate_positions_desc">फ़ोन सीधा और आड़ा रखने पर अलग-अलग स्थितियाँ सहेजें।</string>
     <string name="home_need_help">सहायता चाहिए?</string>
-    <string name="app_info_need_help">सहायता चाहिए?</string>
-    <string name="app_info_help_url" translatable="false">https://gitlab.com/RajnishKMehta/DhwaniControl/-/blob/main/docs/user-guide.md</string>
-    <string name="edge_swipe_help_url" translatable="false">https://gitlab.com/RajnishKMehta/DhwaniControl/-/blob/main/docs/edge-swipe.md</string>
-    <string name="floating_button_help_url" translatable="false">https://gitlab.com/RajnishKMehta/DhwaniControl/-/blob/main/docs/floating-button.md</string>
-    <string name="quick_tile_help_url" translatable="false">https://gitlab.com/RajnishKMehta/DhwaniControl/-/blob/main/docs/quick-settings-tile.md</string>
-    <string name="notification_channel_name">DhwaniControl एज-स्वाइप सेवा</string>
+    <string name="notification_channel_name">AssistVol एज-स्वाइप सेवा</string>
     <string name="notification_channel_description">एज-स्वाइप पहचान सक्रिय रखता है</string>
-    <string name="notification_channel_name_floating">DhwaniControl फ़्लोटिंग बटन सेवा</string>
+    <string name="notification_channel_name_floating">AssistVol फ़्लोटिंग बटन सेवा</string>
     <string name="notification_channel_description_floating">फ़्लोटिंग बटन सक्रिय रखता है</string>
     <string name="content_description_status_indicator">अनुमति की स्थिति सूचक</string>
     <string name="content_description_overlay_icon">अन्य ऐप्स के ऊपर दिखाने का आइकन</string>
     <string name="dialog_language_title">भाषा चुनें</string>
-    <string name="dialog_language_translate_link">इस ऐप का अनुवाद करने में मदद करें</string>
     <string name="menu_language">भाषा बदलें</string>
     <string name="menu_about">परिचय</string>
     <string name="menu_system_default" translatable="false">सिस्टम डिफ़ॉल्ट</string>
-    <string name="menu_report_issue">समस्या बताएँ</string>
-    <string name="menu_contact_developer">संपर्क करें</string>
-    <string name="email_app_not_found">कोई ईमेल ऐप नहीं मिला।</string>
-    <string name="dc_dev_email">DhwaniControl डेवलपर का ईमेल</string>
-    <string name="email_app_not_found_fallback">कोई ईमेल ऐप नहीं मिला। डेवलपर का ईमेल क्लिपबोर्ड पर कॉपी कर दिया गया है।</string>
     <string name="feature_assist_title">सहायक ऐप</string>
     <string name="feature_assist_description">सहायक को सक्रिय करने पर वॉल्यूम पैनल खोलने के लिए इस ऐप को अपने डिजिटल सहायक के रूप में सेट करें।</string>
     <string name="assist_action_label">सहायक क्रिया</string>

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DhwaniControl"
+rootProject.name = "AssistVol"
 include(":app")

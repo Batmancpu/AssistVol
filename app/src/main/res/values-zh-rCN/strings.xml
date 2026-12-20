@@ -41,19 +41,6 @@
     <string name="edge_side_right">右边缘</string>
     <string name="quick_tile_label">音量面板</string>
     <string name="app_info_title">应用信息</string>
-    <string name="app_info_subtitle">了解更多关于本应用和开发者的信息</string>
-    <string name="app_info_about_app_title">关于 DhwaniControl</string>
-    <string name="app_info_what_does_it_do">DhwaniControl 通过边缘滑动、快捷设置图块和悬浮按钮等多种方式，让你随时打开系统音量面板，无需依赖实体按键调节音量。</string>
-    <string name="app_info_about_app_body">开发这个应用是因为我手机的实体音量键坏了。每次想调音量都要进设置，实在麻烦。我先做给自己用，并开源出来，希望遇到类似问题的朋友也能方便地用上它的功能。</string>
-    <string name="app_info_about_dev_title">关于开发者</string>
-    <string name="app_info_avatar_description">开发者头像</string>
-    <string name="app_info_open_link_failed">没有可打开此链接的应用。</string>
-    <string name="app_info_x_button" translatable="false">Twitter / X</string>
-    <string name="app_info_github_button">GitHub 个人主页</string>
-    <string name="app_info_github_repo_button">GitHub 仓库</string>
-    <string name="app_info_gitlab_repo_button">GitLab 仓库</string>
-    <string name="app_info_linkedin_button" translatable="false">LinkedIn</string>
-    <string name="app_info_instagram_button" translatable="false">Instagram</string>
     <string name="floating_config_title">配置悬浮按钮</string>
     <string name="floating_config_subtitle">自定义悬浮音量按钮的图标和颜色。</string>
     <string name="floating_config_choose_icon">选择图标</string>
@@ -71,22 +58,15 @@
     <string name="floating_config_separate_positions">分别保存竖屏和横屏的位置</string>
     <string name="floating_config_separate_positions_desc">为竖屏和横屏分别保存位置。</string>
     <string name="home_need_help">需要帮助</string>
-    <string name="app_info_need_help">需要帮助</string>
-    <string name="notification_channel_name">DhwaniControl 边缘滑动服务</string>
+    <string name="notification_channel_name">AssistVol 边缘滑动服务</string>
     <string name="notification_channel_description">保持边缘滑动检测运行</string>
-    <string name="notification_channel_name_floating">DhwaniControl 悬浮按钮服务</string>
+    <string name="notification_channel_name_floating">AssistVol 悬浮按钮服务</string>
     <string name="notification_channel_description_floating">保持悬浮按钮运行</string>
     <string name="content_description_status_indicator">权限状态指示器</string>
     <string name="content_description_overlay_icon">显示在其他应用的上层图标</string>
     <string name="dialog_language_title">选择语言</string>
-    <string name="dialog_language_translate_link">帮助翻译此应用</string>
     <string name="menu_language">更改语言</string>
     <string name="menu_about">关于</string>
-    <string name="menu_report_issue">报告问题</string>
-    <string name="menu_contact_developer">联系开发者</string>
-    <string name="email_app_not_found">未找到电子邮件应用</string>
-    <string name="dc_dev_email">DhwaniControl 开发者邮箱</string>
-    <string name="email_app_not_found_fallback">未找到电子邮件应用。开发者邮箱已复制到剪贴板。</string>
     <string name="feature_assist_description">将此应用设为您的数字助理，以便在调用助理时打开音量面板。</string>
     <string name="assist_action_label">助理操作</string>
     <string name="feature_assist_title">辅助应用</string>

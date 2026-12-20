@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.DhwaniControl" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.AssistVol" parent="Theme.Material3.Dark.NoActionBar">
         <!-- Core colors mapping -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorOnPrimary">@color/colorTextPrimary</item>
@@ -32,7 +32,7 @@
     <style name="ShapeAppearanceOverlay.Material3.Circle" parent="">
         <item name="cornerSize">50%</item>
     </style>
-    <style name="Theme.DhwaniControl.Transparent" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.AssistVol.Transparent" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>

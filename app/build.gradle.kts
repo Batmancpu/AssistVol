@@ -2,11 +2,11 @@ plugins {
     id("com.android.application")
 }
 
-val appId = "io.github.rajnishkmehta.dhwanicontrol"
+val appId = "com.mangoloads.assistvol"
 
 // VERSIONING
-val appVersionName = "1.4.0"
-val appVersionCode = 10
+val appVersionName = "1.0.0"
+val appVersionCode = 1
 
 // Extract versions from appVersionName
 val versionParts = appVersionName.split(".")
@@ -31,23 +31,6 @@ val hasReleaseSigning =
     keystorePassword.isNotBlank() &&
     keyAliasEnv.isNotBlank() &&
     keyPasswordEnv.isNotBlank()
-
-// GRADLE CHECK
-gradle.taskGraph.whenReady {
-    val isGitHubActions = !System.getenv("GITHUB_ACTIONS").isNullOrBlank()
-    val releaseTaskNames = setOf("assembleRelease", "bundleRelease", "packageRelease")
-    val isReleaseTask = allTasks.any { task ->
-        releaseTaskNames.any { it.equals(task.name, ignoreCase = true) }
-    }
-
-    // Fail in GitHub Actions if keystore is missing
-    if (isReleaseTask && !hasReleaseSigning && isGitHubActions) {
-        error(
-            "Missing release signing environment variables in GitHub Actions. " +
-            "Provide KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD to build signed releases."
-        )
-    }
-}
 
 // TASK - Print app info for CI/CD
 tasks.register("printAppInfo") {
@@ -120,7 +103,7 @@ android {
             resValue(
                 "string",
                 "app_name",
-                "DC Debug"
+                "AssistVol Debug"
             )
         }
 
@@ -146,7 +129,7 @@ android {
     androidComponents {
         onVariants(selector().withBuildType("release")) { variant ->
             variant.outputs.forEach { output ->
-                output.outputFileName.set("DhwaniControl.apk")
+                output.outputFileName.set("AssistVol.apk")
             }
         }
     }

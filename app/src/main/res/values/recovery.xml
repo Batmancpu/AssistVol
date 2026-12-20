@@ -1,0 +1,15 @@
+<resources>
+    <string name="restore">Restore button</string>
+    <string name="attached">Button visible</string>
+    <string name="missing">Tap to restore</string>
+    <string name="starting">Restoring…</string>
+    <string name="blocked">Allow display over other apps in AssistVol first.</string>
+    <string name="retry">Could not restore. Tap again or check background restrictions.</string>
+    <string name="add_tiles">Add tiles</string>
+    <string name="manual_tile">Open Quick Settings, tap Edit, then drag AssistVol or Volume Panel into your active tiles.</string>
+    <string name="tile_added">Tile ready</string>
+    <string name="guide">Allow display over other apps for the floating button or edge gestures. Drag the unlocked button to move it. Tap it to show Android volume controls.\n\nUse Add tiles to install AssistVol for one-tap recovery. Volume Panel opens the system volume controls directly.\n\nIf the button keeps disappearing, check background activity and battery restrictions for AssistVol in Android settings. After a force stop, reopen AssistVol once.</string>
+    <string name="credits">AssistVol %1$s\n\nOffline volume controls. No network access, analytics or cloud backup.\n\nModified from DhwaniControl © 2026 Rajnish Kumar. Distributed under the Apache License 2.0.</string>
+    <string name="license">License</string>
+    <string name="boot_restore">Restore enabled controls after restart</string>
+</resources>
